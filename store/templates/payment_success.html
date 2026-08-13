@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<section class="success-section">
+    <div class="success-card">
+        <div class="success-icon">✓</div>
+        <h1>Thank You for Your Order!</h1>
+        
+        {% if method %}
+        <h2 style="color: #ff1493; margin-top: 20px;">Payment Instructions</h2>
+        
+            {% if method == 'ecocash' %}
+                <div style="background: #f0f0f0; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: left;">
+                    <h3>🔔 Pay with EcoCash</h3>
+                    <p style="margin: 10px 0;"><strong>Step 1:</strong> Dial <code style="background: white; padding: 5px 10px; border-radius: 4px;">*151#</code></p>
+                    <p style="margin: 10px 0;"><strong>Step 2:</strong> Send <strong>${{ grand_total }}</strong> to <strong>0778166558</strong></p>
+                    <p style="margin: 10px 0;"><strong>Account Name:</strong> Extraglow Beauty</p>
+                </div>
+            
+            {% elif method == 'innbucks' %}
+                <div style="background: #f0f0f0; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: left;">
+                    <h3>🔔 Pay with InnBucks</h3>
+                    <p style="margin: 10px 0;"><strong>Step 1:</strong> Dial <code style="background: white; padding: 5px 10px; border-radius: 4px;">*569#</code></p>
+                    <p style="margin: 10px 0;"><strong>Step 2:</strong> Send <strong>${{ grand_total }}</strong> to <strong>0778166558</strong></p>
+                    <p style="margin: 10px 0;"><strong>Account Name:</strong> Extraglow Beauty</p>
+                </div>
+            
+            {% elif method == 'mukuru' %}
+                <div style="background: #f0f0f0; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: left;">
+                    <h3>🔔 Pay with Mukuru</h3>
+                    <p style="margin: 10px 0;"><strong>Send ${{ grand_total }}</strong> to <strong>0778166558</strong></p>
+                </div>
+            
+            {% elif method == 'bank' %}
+                <div style="background: #f0f0f0; padding: 20px; border-radius: 8px; margin: 20px 0; text-align: left;">
+                    <h3>🔔 Bank Transfer</h3>
+                    <p style="margin: 10px 0;"><strong>Bank:</strong> Stanbic</p>
+                    <p style="margin: 10px 0;"><strong>Account:</strong> 123456789</p>
+                    <p style="margin: 10px 0;"><strong>Branch:</strong> Hwange</p>
+                    <p style="margin: 10px 0;"><strong>Amount:</strong> <strong>${{ grand_total }}</strong></p>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #4caf50;">
+            <p style="margin: 0;"><strong>📱 After paying, send your proof to:</strong></p>
+            <p style="margin: 10px 0 0 0;">
+                <a href="https://wa.me/263778166558" target="_blank" style="background: #25d366; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; display: inline-block; font-weight: bold;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp: 0778166558
+                </a>
+            </p>
+        </div>
+
+        <div style="background: #fff3e0; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #ff9800;">
+            <p><strong>📦 We will let you know where and when to pick up your order</strong></p>
+            <p>You will receive delivery details shortly. Thank you for shopping with Extraglow!</p>
+        </div>
+
+        <a href="/products/" class="add-to-cart-btn" style="margin-top: 20px; display: inline-block;">← Back to Shopping</a>
+    </div>
+</section>
+
+{% endblock %}

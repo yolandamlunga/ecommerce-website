@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<section class="products-page-header">
+    <h1> Our Premium Products</h1>
+    <p>Discover our complete range of beauty and wellness products designed to enhance your natural glow.</p>
+</section>
+
+<section class="products-section">
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-image-wrapper">
+                <img src="{% static product.image %}" alt="{{ product.name }}" class="product-image">
+                <div class="product-overlay">
+                    <span class="product-badge">Featured</span>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">{{ product.name }}</h3>
+                <p class="product-desc">{{ product.desc }}</p>
+                <div class="product-footer">
+                    <p class="product-price">${{ product.price }}</p>
+                    <a href="/add/{{ product.id }}/" class="add-to-cart-btn">🛒 Add</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

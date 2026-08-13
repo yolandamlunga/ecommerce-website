@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<section class="cart-section">
+    <h1 class="cart-title">🛒 Your Shopping Cart</h1>
+
+    {% if cart_items %}
+        <div class="cart-container">
+            <div class="cart-items">
+                {% for item in cart_items %}
+                <div class="cart-item">
+                    <img src="{% static item.image %}" alt="{{ item.name }}" class="cart-item-image">
+                    <div class="cart-item-info">
+                        <h3>{{ item.name }}</h3>
+                        <p class="cart-item-desc">{{ item.desc }}</p>
+                        <p class="cart-qty"><strong>Quantity:</strong> {{ item.qty }}</p>
+                        <p class="cart-item-subtotal"><strong>Subtotal:</strong> ${{ item.subtotal|floatformat:2 }}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <p class="cart-item-price">${{ item.price|floatformat:2 }}</p>
+                        <a href="/cart/remove/{{ item.id }}/" class="remove-btn">✕ Remove</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span>${{ total|floatformat:2 }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee:</span>
+                    <span>${{ delivery_cost|floatformat:2 }}</span>
+                </div>
+                <hr class="summary-divider">
+                <div class="summary-row total-row">
+                    <span>Total:</span>
+                    <span>${{ grand_total|floatformat:2 }}</span>
+                </div>
+
+                <h3 class="payment-title">Choose Payment Method</h3>
+                
+                <form method="POST" action="/payment/">
+                    {% csrf_token %}
+                    <input type="hidden" name="amount" value="{{ grand_total }}">
+                    
+                    <button type="submit" name="method" value="ecocash" class="pay-btn ecocash">
+                        <i class="fa-solid fa-mobile-screen"></i> EcoCash
+                    </button>
+
+                    <button type="submit" name="method" value="innbucks" class="pay-btn innbucks">
+                        <i class="fa-solid fa-wallet"></i> InnBucks
+                    </button>
+
+                    <button type="submit" name="method" value="mukuru" class="pay-btn mukuru">
+                        <i class="fa-solid fa-hand-holding-dollar"></i> Mukuru
+                    </button>
+
+                    <button type="submit" name="method" value="bank" class="pay-btn bank">
+                        <i class="fa-solid fa-building-columns"></i> Bank Transfer
+                    </button>
+                </form>
+
+                <a href="/products/" class="continue-shopping">← Continue Shopping</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-cart">
+            <h2>🛒 Your cart is empty</h2>
+            <p>Start shopping to add items to your cart!</p>
+            <a href="/products/" class="add-to-cart-btn">Shop Now</a>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

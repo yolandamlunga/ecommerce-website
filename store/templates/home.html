@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}"> 
+
+<div class="promo-banner" id="promoBanner">
+   🎉 Spend $100 and get a special bonus!!!
+</div>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1 class="animated-heading">Welcome to Extraglow</h1>
+    <p>Discover beauty products designed to help you achieve healthy, glowing skin and body.</p>
+    <a href="{% url 'products' %}" class="shop-btn">Shop Now</a>
+  </div>
+
+  <canvas id="sprinkles"></canvas>
+
+  <div class="hero-image">
+    <img src="{% static 'images/hero-image1.png' %}" alt="hero image">
+    <p><b>THE WOMAN BEHIND EXTRAGLOW</b></p>
+  </div>
+</section>
+
+<section class="about">
+  <h2>About Us</h2>
+  <p>At Extraglow, we believe beauty begins with self-care. Our collection provides quality skincare products that nourish, brighten, and improve your skin naturally. We are dedicated to helping every customer feel confident and comfortable in their own skin and body.</p>
+</section>
+
+<section class="featured">
+  <h2>Featured Products</h2>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="{% static 'images/Serum.jpg' %}" alt="Glow Serum">
+      <h3>Glow Serum</h3>
+      <p>$25</p>
+      <a href="/products/" class="add-to-cart-btn">Shop All Products</a>
+    </div>
+    <div class="product-card">
+      <img src="{% static 'images/unisexfitnessbelt.jpg' %}" alt="Unisex Fitness Belt">
+      <h3>Fitness Belt</h3>
+      <p>$45</p>
+      <a href="/products/" class="add-to-cart-btn">Shop All Products</a>
+    </div>
+    <div class="product-card">
+      <img src="{% static 'images/lipbalm.jpg' %}" alt="Natural Lip Balm">
+      <h3>Natural Lip Balm</h3>
+      <p>$12</p>
+      <a href="/products/" class="add-to-cart-btn">Shop All Products</a>
+    </div>
+    <div class="product-card">
+      <img src="{% static 'images/tryconefootcream.jpg' %}" alt="Foot cream">
+      <h3>Trycone Foot Cream</h3>
+      <p>$10</p>
+      <a href="/products/" class="add-to-cart-btn">Shop All Products</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Hide promo banner after 5 seconds
+  setTimeout(() => {
+    document.getElementById("promoBanner").style.display = "none";
+  }, 5000);
+
+  // Canvas sprinkles animation
+  const canvas = document.getElementById("sprinkles");
+  const ctx = canvas.getContext("2d");
+
+  function resizeCanvas() {
+    canvas.width = Math.min(window.innerWidth, 760);
+    canvas.height = 200;
+  }
+
+  function sprinkle() {
+    resizeCanvas();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < 50; i++) {
+      ctx.fillStyle = `hsl(${Math.random() * 360}, 100%, 70%)`;
+        ctx.beginPath();
+        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    sprinkle();
+    setInterval(sprinkle, 300);
+  </script>
+{% endblock %}
